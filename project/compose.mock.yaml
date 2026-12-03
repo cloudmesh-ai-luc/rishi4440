@@ -1,0 +1,17 @@
+services:
+  investigator:
+    environment:
+      OLLAMA_BASE_URL: http://ollama-mock:11434
+      OLLAMA_CHAT_MODEL: local-test
+      OLLAMA_EMBED_MODEL: local-test
+    depends_on:
+      ollama-mock:
+        condition: service_started
+
+  ollama-mock:
+    image: rag-project-investigator
+    pull_policy: never
+    command: ["uvicorn", "mock_ollama:app", "--host", "0.0.0.0", "--port", "11434", "--app-dir", "/mock"]
+    volumes:
+      - ./tests/mock_ollama.py:/mock/mock_ollama.py:ro
+    networks: [inference]

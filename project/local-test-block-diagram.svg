@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" role="img" aria-labelledby="title desc">
+<title id="title">RAG Log Investigator v0.3.0</title>
+<desc id="desc">PrestaShop and MySQL logs travel through Docker logging and Fluent Bit into FastAPI. Terminal and browser interfaces call FastAPI. SQLite stores events, Chroma finds excerpts, and Ollama on the DGX Spark handles embeddings and chat.</desc>
+<defs>
+  <marker id="local" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#197369"/></marker>
+  <marker id="remote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6353ac"/></marker>
+</defs>
+<style>
+  text { font-family: Inter, Arial, sans-serif; fill: #14283f; }
+  .title { font-size: 45px; font-weight: 750; }
+  .subtitle { font-size: 20px; fill: #475d73; }
+  .section { font-size: 15px; font-weight: 750; letter-spacing: 1.5px; fill: #196a61; }
+  .purple { fill: #59499d; }
+  .heading { font-size: 20px; font-weight: 700; }
+  .detail { font-size: 15px; fill: #475d73; }
+  .label { font-size: 14px; fill: #355569; font-weight: 600; }
+  .link { fill: none; stroke: #197369; stroke-width: 2.5; stroke-linejoin: round; }
+  .arrow { marker-end: url(#local); }
+  .live { fill: none; stroke: #6353ac; stroke-width: 2.5; marker-end: url(#remote); stroke-linejoin: round; }
+</style>
+<rect width="1440" height="760" fill="#f5f8fc"/>
+<rect x="48" y="49" width="9" height="74" rx="4" fill="#197369"/>
+<rect x="48" y="168" width="1044" height="530" rx="22" fill="#fff" stroke="#c6d6e3" stroke-width="2"/>
+<rect x="1120" y="168" width="272" height="530" rx="22" fill="#f3f0fc" stroke="#a79bd0" stroke-width="2"/>
+
+<text x="75" y="82" class="title">RAG Log Investigator</text>
+<text x="76" y="117" class="subtitle">v0.3.0  /  Terminal and browser chat</text>
+<text x="72" y="206" class="section">LOCAL DOCKER HOST</text>
+<text x="1144" y="206" class="section purple">LIVE INFERENCE</text>
+<path d="M239 306 H263 V372 H288" class="link arrow"/>
+<path d="M239 437 H263 V372" class="link"/>
+<path d="M155 350 V393" class="link arrow"/>
+<path d="M463 372 H490" class="link arrow"/>
+<path d="M636 372 H688" class="link arrow"/>
+<path d="M846 351 H871 V291 H904" class="link arrow"/>
+<path d="M846 391 H871 V405 H904" class="link arrow"/>
+<path d="M767 328 V224 H1132 V252 H1144" class="live"/>
+<path d="M536 524 V498 H767 V416" class="link arrow"/>
+<path d="M747 524 V498" class="link"/>
+<rect x="72" y="262" width="167" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="87" y="291" class="heading">PrestaShop</text>
+<text x="87" y="314" class="detail">Demo storefront</text>
+<text x="87" y="334" class="detail">127.0.0.1:8080</text>
+<rect x="72" y="393" width="167" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="87" y="422" class="heading">MySQL</text>
+<text x="87" y="445" class="detail">Persistent shop data</text>
+<rect x="288" y="328" width="175" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="303" y="357" class="heading">Docker logging</text>
+<text x="303" y="380" class="detail">fluentd driver</text>
+<text x="303" y="400" class="detail">Unix socket output</text>
+<rect x="490" y="328" width="146" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="505" y="357" class="heading">Fluent Bit</text>
+<text x="505" y="380" class="detail">Forwards logs</text>
+<rect x="688" y="328" width="158" height="88" rx="13" fill="#def3ee" stroke="#6eb4aa" stroke-width="2"/>
+<text x="703" y="357" class="heading">FastAPI</text>
+<text x="703" y="380" class="detail">Ingests logs</text>
+<text x="703" y="400" class="detail">Answers questions</text>
+<rect x="904" y="247" width="162" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="919" y="276" class="heading">SQLite</text>
+<text x="919" y="299" class="detail">Redacted events</text>
+<text x="919" y="319" class="detail">Durable storage</text>
+<rect x="904" y="367" width="162" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="919" y="396" class="heading">Chroma</text>
+<text x="919" y="419" class="detail">Vector search</text>
+<text x="919" y="439" class="detail">Evidence retrieval</text>
+<rect x="444" y="524" width="184" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="459" y="553" class="heading">Terminal chat</text>
+<text x="459" y="576" class="detail">Python CLI</text>
+<text x="459" y="596" class="detail">scripts/chat.py</text>
+<rect x="653" y="524" width="188" height="88" rx="13" fill="#f2f7fb" stroke="#c6d6e3" stroke-width="2"/>
+<text x="668" y="553" class="heading">Browser chat</text>
+<text x="668" y="576" class="detail">Local web UI</text>
+<text x="668" y="596" class="detail">127.0.0.1:8800</text>
+<rect x="1144" y="230" width="224" height="88" rx="13" fill="#fff" stroke="#a79bd0" stroke-width="2"/>
+<text x="1159" y="259" class="heading">DGX Spark</text>
+<text x="1159" y="282" class="detail">Ollama chat and</text>
+<text x="1159" y="302" class="detail">embedding models</text>
+<text x="171" y="377" class="label">SQL</text>
+<text x="274" y="466" class="label" text-anchor="middle">Container logs</text>
+<text x="665" y="447" class="label" text-anchor="middle">POST /internal/logs</text>
+<text x="665" y="466" class="detail" text-anchor="middle">Private logs network</text>
+<text x="602" y="486" class="label" text-anchor="middle">POST /question</text>
+<text x="949" y="214" class="label" text-anchor="middle">HTTP embeddings + chat</text>
+<text x="1144" y="352" class="detail">Current network verified</text>
+<text x="1144" y="380" class="detail">Jetstream + Tailscale planned</text>
+<text x="72" y="654" class="detail">Both interfaces show the answer and timestamped evidence. SQLite keeps logs during an Ollama outage.</text>
+</svg>

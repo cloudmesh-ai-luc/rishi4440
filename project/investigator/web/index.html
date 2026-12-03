@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Log Investigator</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/chat.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">›_</span> Log Investigator</div>
+    <span id="connection" class="connection" role="status"><span></span>Checking API</span>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-labelledby="suggestions">
+      <h2 id="suggestions">Try asking</h2>
+      <button class="example" type="button">Which MySQL logs say “Received SHUTDOWN”? Cite their timestamps.</button>
+      <button class="example" type="button">What errors did the storefront report?</button>
+      <button class="example" type="button">What happened when the database restarted?</button>
+      <div class="source-list">
+        <h2>Log sources</h2>
+        <ul><li>PrestaShop</li><li>MySQL</li></ul>
+      </div>
+    </aside>
+    <section class="workspace" aria-label="Chat">
+      <h1>Ask about your logs</h1>
+      <p class="intro">Investigate store and database events with timestamped evidence.</p>
+      <div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+      <form id="chat-form" class="composer">
+        <label for="question">Question</label>
+        <div class="input-row">
+          <textarea id="question" placeholder="What do you want to investigate?" rows="2" maxlength="2000" required></textarea>
+          <button id="send" type="submit">Send <span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

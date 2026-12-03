@@ -1,0 +1,121 @@
+services:
+  mysql:
+    image: mysql:8.4.6
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-demo-root}
+      MYSQL_DATABASE: prestashop
+      MYSQL_USER: prestashop
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local-demo-shop}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks: [shop]
+    depends_on: [fluent-bit]
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: unix://${RAG_PROJECT_DIR:-${PWD}}/.runtime/fluent.sock
+        fluentd-async: "true"
+        tag: mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u prestashop prestashop -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  prestashop:
+    image: prestashop/prestashop:9.0.3-apache
+    environment:
+      DB_SERVER: mysql
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: ${MYSQL_PASSWORD:-local-demo-shop}
+      PS_INSTALL_AUTO: "1"
+      PS_DEMO_MODE: "1"
+      PS_DOMAIN: ${SHOP_DOMAIN:-localhost:8080}
+      ADMIN_MAIL: ${SHOP_ADMIN_EMAIL:-operator@example.invalid}
+      ADMIN_PASSWD: ${SHOP_ADMIN_PASSWORD:-LocalDemoShop123}
+    ports:
+      - "${SHOP_BIND:-127.0.0.1}:${SHOP_PORT:-8080}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - shop_data:/var/www/html
+    networks: [shop, storefront]
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: unix://${RAG_PROJECT_DIR:-${PWD}}/.runtime/fluent.sock
+        fluentd-async: "true"
+        tag: prestashop
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  fluent-bit:
+    image: fluent/fluent-bit:4.0.9
+    volumes:
+      - ./fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+      - ./.runtime:/run/rag
+    networks: [logs]
+    depends_on:
+      investigator:
+        condition: service_healthy
+
+  investigator:
+    image: rag-project-investigator
+    build: .
+    ports:
+      - "127.0.0.1:${INVESTIGATOR_PORT:-8800}:8000"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-}
+      CHROMA_HOST: chroma
+      INVESTIGATOR_DB: /data/events.sqlite3
+    volumes:
+      - investigator_data:/data
+    networks: [logs, inference]
+    depends_on:
+      chroma:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  chroma:
+    image: chromadb/chroma:1.0.20
+    volumes:
+      - chroma_data:/data
+    networks: [logs]
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8000
+          printf 'GET /api/v2/heartbeat HTTP/1.0\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" == "HTTP/1.0 200 "* ]]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+networks:
+  shop:
+    internal: true
+  logs:
+    internal: true
+  storefront:
+  inference:
+
+volumes:
+  mysql_data:
+  shop_data:
+  investigator_data:
+  chroma_data:

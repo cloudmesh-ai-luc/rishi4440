@@ -1,0 +1,10 @@
+.env
+.venv/
+.tools/
+.runtime/
+__pycache__/
+.pytest_cache/
+
+events.sqlite3*
+
+.chroma-venv/
