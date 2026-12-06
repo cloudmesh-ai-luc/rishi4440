@@ -126,3 +126,51 @@
 - Continue working on the project, with the goal of **starting frontend development by Thanksgiving week**.
   - Use an LLM to help plan the frontend and create an initial draft over the weekend, ideally before Thanksgiving; review and validate the output rather than relying on generated code without checking it.
 - Continue contributing to the `cloudmesh-ai-vm` project and regularly updating `STATUS.md` with completed tasks, tests, issues, pull requests, and outstanding work.
+
+## December 6, 2026 — Jetstream Progress Update
+
+### Completed Work
+
+- [x] Configure Jetstream authentication and SSH access.
+- [x] Run Jetstream CLI smoke tests on dev3.
+- [x] Run Jetstream provider smoke tests on dev3.
+- [x] Investigate and fix provider and test failures.
+- [x] Verify temporary VM and SSH key cleanup.
+- [x] Submit benchmark results.
+- [x] Submit five focused pull requests.
+- [x] Prepare LLM-assisted PR analyses.
+- [ ] Add supporting screenshots.
+- [ ] Address PR review feedback.
+
+### Smoke Test Results
+
+| Test | Result | Runtime |
+|---|---|---|
+| CLI | 2 passed | 189.13 seconds |
+| Provider | 1 passed | 120.95 seconds |
+
+[Submitted benchmark results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/rishi4440/smoke)
+
+### Pull Requests
+
+- [PR #200](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/200): VM status detection and normalization.
+- [PR #201](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/201): Floating IP reassignment.
+- [PR #202](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/202): SSH key management.
+- [PR #203](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/203): Image lookup and configuration validation.
+- [PR #204](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/204): Provider smoke-test improvements.
+
+[LLM-assisted PR analysis](jetstream-pr-analysis.md)
+
+### Known Limitations
+
+Testing was completed using the combined local fixes
+on dev3 and a local YamlDB workaround. Some fixes overlap
+with newer changes in dev4. The PRs have been submitted
+for review, not confirmed merged.
+
+### Remaining Coursework
+
+- Complete local VM provider smoke testing.
+- Complete public cloud provider smoke testing.
+- Submit remaining benchmark results and contributions.
+- Continue project deployment and documentation.
