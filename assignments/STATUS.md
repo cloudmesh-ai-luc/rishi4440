@@ -174,3 +174,41 @@ for review, not confirmed merged.
 - Complete public cloud provider smoke testing.
 - Submit remaining benchmark results and contributions.
 - Continue project deployment and documentation.
+
+## December 7, 2026 — Dev4 Jetstream API-2
+
+### Completed
+
+- [x] Configure and test Jetstream API-2 on dev4.
+- [x] Integrate actual cloud configuration.
+- [x] Improve VM reuse and status timeout.
+- [x] Improve SSH key management.
+- [x] Fix floating IP reuse, release and reassignment.
+- [x] Complete combined smoke tests: 15 passed, 1 skipped.
+- [x] Verify test VM, floating IP and keypair cleanup.
+- [x] Submit text and JSON benchmark results.
+- [x] Submit four dev4 pull requests.
+- [x] Complete LLM-assisted PR analysis.
+
+### Pull Requests
+
+- https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/207
+- https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/208
+- https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/209
+- https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/210
+
+### Results
+
+- Runtime: 88.38 seconds
+- Passed: 15
+- Failed: 0
+- Skipped: 1
+- Benchmarks: https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/a8fb6e2
+- [LLM-assisted dev4 PR analysis](jetstream-dev4-pr-analysis.md)
+
+### Pending
+
+- [ ] Capture dev4 PR screenshots.
+- [ ] Address PR review feedback.
+- [ ] Complete CLI-2 testing.
+
