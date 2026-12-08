@@ -126,7 +126,7 @@ deprecation warnings remain non-blocking issues.
 
 ## LLM Acknowledgement
 
-I used ChatGPT to assist with source code analysis,
+I used ChatGPT and other LLM to assist with source code analysis,
 identifying bugs, proposing fixes, reviewing terminal
 outputs, preparing test commands, and documenting PRs.
 I executed the tests and commands, reviewed the outputs,
