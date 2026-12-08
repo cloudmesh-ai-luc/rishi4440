@@ -160,7 +160,7 @@ Benchmark commit: f86a8ac
 
 ## LLM Acknowledgement
 
-ChatGPT was used to assist with debugging, source-code
+ChatGPT and other LLM were used to assist with debugging, source-code
 analysis, patch generation, test interpretation, and
 pull request preparation.
 
