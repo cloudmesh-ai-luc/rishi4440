@@ -9,6 +9,93 @@ Note:
 
 
 
+## Cloudmesh-AI Contributions
+
+Last updated: December 7, 2026
+
+### Contribution Summary
+
+- Submitted 14 pull requests to cloudmesh-ai-vm.
+- Completed Jetstream smoke testing on dev3 and dev4.
+- Identified and fixed VM lifecycle, floating IP, SSH key,
+  configuration, and smoke-testing issues.
+- Submitted benchmark results and LLM-assisted PR analyses.
+
+### Smoke Test Results
+
+| Test Suite | Passed | Failed | Skipped | Runtime |
+|---|---:|---:|---:|---:|
+| Dev3 CLI | 2 | 0 | 0 | 189.13s |
+| Dev3 Provider | 1 | 0 | 0 | 120.95s |
+| Dev4 API-2 | 15 | 0 | 1 | 88.38s |
+| Dev4 CLI-2 | 10 | 0 | 0 | 204.41s |
+| **Total** | **28** | **0** | **1** | |
+
+### Dev3 Pull Requests
+
+| PR | Contribution |
+|---|---|
+| [#200](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/200) | VM status detection and normalization |
+| [#201](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/201) | Floating IP assignment |
+| [#202](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/202) | SSH key management |
+| [#203](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/203) | Image lookup and configuration validation |
+| [#204](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/204) | Jetstream provider smoke tests |
+
+### Dev4 API-2 Pull Requests
+
+| PR | Contribution |
+|---|---|
+| [#207](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/207) | Floating IP lifecycle |
+| [#208](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/208) | Cloud configuration integration |
+| [#209](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/209) | VM reuse, timeout and SSH key management |
+| [#210](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/210) | Smoke test fixtures, cleanup and benchmarks |
+
+### Dev4 CLI-2 Pull Requests
+
+| PR | Contribution |
+|---|---|
+| [#211](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/211) | CLI2 provider configuration |
+| [#212](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/212) | VM reuse and benchmark reporting |
+| [#213](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/213) | Temporary SSH key management |
+| [#214](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/214) | OpenStack lifecycle polling |
+| [#215](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/215) | SSH configuration and test validation |
+
+### Benchmark Results
+
+- [All submitted smoke test results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/rishi4440/smoke)
+- [Dev3 benchmark](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/f86a8ac)
+- [Dev4 API-2 benchmark](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/a8fb6e2)
+- [Dev4 CLI-2 benchmark](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/commit/e050af7)
+
+### Documentation and LLM-Assisted Analysis
+
+- [Assignment Status and Progress](assignments/STATUS.md)
+- [Dev3 PR Analysis](assignments/jetstream-pr-analysis.md)
+- [Dev4 API-2 PR Analysis](assignments/jetstream-dev4-pr-analysis.md)
+- [Dev4 CLI-2 PR Analysis](assignments/jetstream-cli2-pr-analysis.md)
+
+### Cloud Provider Progress
+
+- [x] Jetstream dev3 smoke testing
+- [x] Jetstream dev4 API-2 smoke testing
+- [x] Jetstream dev4 CLI-2 smoke testing
+- [x] Benchmark submissions
+- [x] Pull request submissions
+- [x] LLM-assisted PR analysis
+- [ ] Supporting screenshots
+- [ ] PR review feedback
+- [ ] Local cloud provider smoke testing
+- [ ] Public cloud provider smoke testing
+
+### Testing Limitations
+
+The reported results represent successful combined test runs.
+Individual PRs have not been independently smoke tested.
+Other cloud providers remain untested, and PR integration
+is subject to maintainer review.
+
+---
+
 ## Week 4 Tasks (Due Sep 24, 2026, 9am)
 
 - [x] Assignment W4.1: VM on local machine via Makefile
