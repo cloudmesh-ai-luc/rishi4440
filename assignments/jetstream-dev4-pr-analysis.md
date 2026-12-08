@@ -9,7 +9,7 @@
 - Operating system: Ubuntu 22.04
 - VM image: Featured-Minimal-Ubuntu24
 - Flavor: m3.tiny
-- LLM used for analysis: ChatGPT
+- LLM used for analysis: ChatGPT and other LLMs
 
 ## PR #207 — Floating IP Lifecycle
 
