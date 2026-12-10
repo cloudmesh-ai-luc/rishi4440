@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Log Investigator</title>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/chat.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/chat.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">›_</span> Log Investigator</div>
-    <span id="connection" class="connection" role="status"><span></span>Checking API</span>
+    <div class="topbar-controls">
+      <span id="connection" class="connection" role="status"><span></span>Checking API</span>
+      <form id="logout-form" action="logout" method="post" hidden>
+        <button class="logout" type="submit">Sign out</button>
+      </form>
+    </div>
   </header>
   <main class="layout">
     <aside class="sidebar" aria-labelledby="suggestions">

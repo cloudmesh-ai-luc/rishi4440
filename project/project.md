@@ -1,20 +1,32 @@
 # Containerized RAG Log Investigator for an E-Commerce Application with Local AI Inference
 
-> **Name:** Rushikesh R. Shirat
-> **Course:** Cloud Computing, DevOps, and AI  
-> **Project type:** Individual educational project  
-> **Status:** Planned  
-> **Primary cloud environment:** Jetstream virtual machine  
-> **Local inference environment:** DGX Spark running Ollama  
-> **Last updated:** October 15, 2026
+> **Name:** Rushikesh R. Shirat\
+> **Course:** Cloud Computing, DevOps, and AI\
+> **Project type:** Individual educational project\
+> **Status:** Live Jetstream demo, smoke-tested\
+> **Primary cloud environment:** Jetstream2 proxy and application VMs\
+> **Local inference environment:** DGX Spark running Ollama\
+> **Last updated:** December 9, 2026
 
 ## 1. Project overview
 
-This project will deploy an open-source PrestaShop e-commerce application and its MySQL database as Docker containers on a Jetstream virtual machine. Normal store activity—such as browsing products and placing synthetic test orders—and controlled failures will generate logs automatically. Fluent Bit will collect the container logs and forward them to a FastAPI log-investigator service. The service will preserve and index useful log events in Chroma, retrieve evidence relevant to a question, and ask a local model running through Ollama on a DGX Spark to explain what happened.
+The deployed demo runs PrestaShop, MySQL, Fluent Bit, FastAPI, and Chroma with Docker Compose on an application VM. Docker sends the storefront and database container logs through a Unix socket to Fluent Bit. FastAPI redacts and stores events in SQLite, indexes them in Chroma, and returns answers with timestamped log excerpts. The DGX Spark runs Ollama for embeddings and chat over Tailscale.
 
-An operator will be able to ask questions such as **“Why did checkout fail?”** or **“What happened when the database restarted?”** The response should identify the likely cause and show the matching service, time, and log excerpts. It is a troubleshooting aid: it will not restart services or make changes automatically.
+A separate Jetstream2 VM runs Caddy. The storefront uses public HTTPS on port 443. The investigator uses HTTPS on port 8443 and requires operator sign-in. Caddy reaches the application VM over Tailscale, and the origin sockets accept the proxy's Tailscale address. MySQL, Chroma, event ingestion, and Ollama stay private.
 
-The Jetstream VM hosts the storefront, MySQL, Fluent Bit, FastAPI, and Chroma. The DGX Spark hosts Ollama and the chat and embedding models. Jetstream reaches Ollama through the private Tailscale network. Only the storefront is intended for public web access; database, vector store, Docker API, Ollama, and investigator access remain private or restricted.
+### Verified demo results
+
+- Five Jetstream application smoke runs passed. The first attempt stopped at Docker startup and passed after recovery. The latest run verified HTTPS, storefront images, blocked internal routes, sign-in, live retrieval, and session revocation after sign-out. [Verification summary](results/jetstream-verification.md)
+- The MySQL restart test matched shutdown and readiness logs from the same restart. A clean local release also passed the mock smoke test and the three API tests.
+- The live demo was deployed from a reviewed source copy over SSH. The GitHub Actions workflow is configured for pushes and pull requests. The first hosted run and a deployment from a recorded Git commit are pending at this handoff. [CI workflow](../.github/workflows/project-ci.yml)
+
+### Demo screenshots
+
+[Storefront](screenshots/cloud/log_investigator_live_2.png) · [Sign-in](screenshots/cloud/log_investigator_live_1.png) · [Invalid sign-in](screenshots/cloud/log_investigator_live_3.png) · [Investigator](screenshots/cloud/log_investigator_live_4.png) · [Log evidence](screenshots/cloud/log_investigator_live_5.png) · [Database investigation](screenshots/cloud/log_investigator_live_6.png)
+
+[Setup and deployment](README.md#deploy-on-jetstream2) · [Deployment diagram](jetstream-live-deployment.svg) · [Application architecture](jetstream-live-architecture.svg)
+
+The remaining sections retain the original project goals and broader evaluation plan.
 
 ## 2. Problem statement and motivation
 
@@ -46,7 +58,7 @@ Evaluation measures include whether an answer identifies the known scenario, whe
 
 - One PrestaShop instance and one MySQL database.
 - Docker Compose for local development and the Jetstream deployment.
-- Fluent Bit tailing the relevant Docker container logs and forwarding events automatically to FastAPI.
+- Fluent Bit receiving the selected container logs over a Unix socket and forwarding events automatically to FastAPI.
 - A small FastAPI service with an ingest endpoint, a basic restricted question interface or API, event normalization, and retrieval logic.
 - Chroma as a persistent vector index for searchable log chunks.
 - Ollama on the DGX Spark for the embedding model and chat model, reached over Tailscale.
@@ -59,7 +71,7 @@ Evaluation measures include whether an answer identifies the known scenario, whe
 - Monitoring arbitrary applications or uploading arbitrary log files by hand.
 - Automatic service restarts, remediation, or changes based on AI output.
 - Kubernetes, multi-node high availability, autoscaling, or a production SIEM/observability platform.
-- Public access to MySQL, Chroma, the Docker socket/API, Ollama, or the investigator interface.
+- Public access to MySQL, Chroma, the Docker socket/API, Ollama, or the internal ingestion endpoint. The browser investigator requires sign-in.
 - Paid hosted LLM inference. The initial model inference runs locally on the DGX Spark.
 - A broad multi-user account system or polished commercial storefront customization.
 
@@ -67,18 +79,9 @@ Evaluation measures include whether an answer identifies the known scenario, whe
 
 ### 5.1 High-level architecture
 
-```mermaid
-flowchart TD
-    Browser[Browser / operator] -->|HTTPS storefront| Shop[PrestaShop on Jetstream]
-    Shop -->|SQL| DB[MySQL on Jetstream]
-    Shop -->|container logs| Collector[Fluent Bit]
-    DB -->|container logs| Collector
-    Collector -->|HTTP events| API[FastAPI investigator]
-    API -->|persist / retrieve vectors| Chroma[Chroma on Jetstream]
-    API <-->|private Tailscale requests| Ollama[Ollama on DGX Spark]
-    Browser -->|restricted questions| API
-    CI[GitHub Actions] -->|test and build| Repo[Project repository]
-```
+![Live Jetstream deployment](jetstream-live-deployment.png)
+
+![Log ingestion and retrieval architecture](jetstream-live-architecture.png)
 
 ### 5.2 Detailed components
 
@@ -86,7 +89,7 @@ flowchart TD
 |---|---|---|---|
 | PrestaShop | Jetstream / Docker | Serves the sample storefront and generates application activity and logs. | Public web traffic only, behind the selected web entry point. |
 | MySQL | Jetstream / Docker | Stores PrestaShop data and generates database/container logs. | Internal Docker network only. |
-| Fluent Bit | Jetstream / Docker | Reads the selected container logs, parses events, applies basic filtering/redaction, and forwards them to FastAPI. | Internal Docker network only. |
+| Fluent Bit | Jetstream / Docker | Receives Docker logs over a Unix socket and forwards events to FastAPI. | Internal Docker network only. |
 | FastAPI investigator | Jetstream / Docker | Receives events, normalizes them, stores raw events for recovery, retrieves relevant evidence, calls Ollama, and returns a sourced explanation. | Investigator interface restricted to the operator; ingest endpoint internal. |
 | Chroma | Jetstream / Docker | Stores vector representations and searchable metadata for log chunks. | Internal Docker network only; persistent volume. |
 | Ollama + embedding/chat models | DGX Spark | Creates embeddings and drafts a response from retrieved evidence. | Private Tailscale network only; no public listener. |
@@ -96,7 +99,7 @@ flowchart TD
 
 1. The operator browses PrestaShop, performs a test checkout, or triggers a documented controlled incident.
 2. PrestaShop and MySQL write events to their container logs. The implementation will first verify which application logs are available on standard output/error and whether any application log file must be mounted for collection.
-3. Fluent Bit tails the selected Docker log files, parses the Docker envelope, and forwards each event to the FastAPI ingest endpoint over the private Compose network.
+3. The Docker fluentd logging driver sends container events over a Unix socket to Fluent Bit, which forwards them to FastAPI over the private logs network.
 4. FastAPI normalizes fields into a consistent event record: timestamp, service/container, severity when available, message, and useful metadata.
 5. FastAPI removes or masks known sensitive patterns before indexing. It saves received raw/normalized events to a persistent local spool so collection is not dependent on an immediate model response.
 6. FastAPI batches events for embedding through Ollama and writes their vectors and metadata to persistent Chroma storage. If Ollama is temporarily unreachable, events remain in the spool and can be retried when the connection returns.
@@ -239,7 +242,8 @@ Publishing to GHCR and remote deployment from CI are optional stretch goals. If 
 
 | Resource | Use | Cost approach |
 |---|---|---|
-| Jetstream VM | Store, database, collector, API, vector index | Use the course allocation and a modest VM; record configuration and stop/release it when not needed under course rules. |
+| Jetstream application VM | Store, database, collector, API, vector index | Use the course allocation and a modest VM; record configuration and stop/release it when not needed under course rules. |
+| Jetstream proxy VM | Caddy HTTPS and operator sign-in | Uses a separate m3.tiny in the course allocation. |
 | DGX Spark | Local Ollama inference | Use available local hardware; no per-token hosted model API is required for the planned MVP. |
 | Tailscale | Private VM-to-Spark connectivity | Use the account/network available to the student and course; do not expose the model publicly as a shortcut. |
 | GitHub | Source control and CI | Use the available account limits; CI builds should be small and run only when useful. |
@@ -287,34 +291,24 @@ For each of approximately 20 questions, record the expected scenario, retrieved 
 | Public VM is exposed too broadly | Allow only required web traffic; restrict SSH and investigator access; keep internal services private and verify ingress rules. |
 | Scope expands into a full monitoring platform | Complete the MVP first; treat dashboards, GHCR publishing, auto-deployment, and extra incident types as optional. |
 
-## 12. Repository layout (proposed)
+## 12. Repository layout
 
 ```text
+.github/workflows/project-ci.yml
 project/
-├── app/
-│   ├── api/                  # FastAPI routes and request/response models
-│   ├── ingestion/            # Event normalization, redaction, and buffering
-│   ├── retrieval/            # Chroma indexing and search
-│   ├── llm/                  # Ollama client and prompt construction
-│   └── templates/            # Minimal investigator question page, if used
-├── config/
-│   └── fluent-bit/           # Fluent Bit configuration and parser
-├── deploy/
-│   ├── compose.yaml          # Local/VM service orchestration or overlays
-│   └── scripts/              # Deploy, smoke-test, backup, and restore helpers
-├── tests/                    # Unit, API, redaction, and retrieval tests
-├── docs/
-│   ├── architecture.md       # Architecture details and decisions
-│   ├── evaluation.md         # Scenarios, questions, and results
-│   └── images/               # Architecture diagrams
-├── .github/workflows/        # GitHub Actions CI workflow
-├── .env.example              # Placeholder configuration only
-├── .gitignore
+├── compose.yaml
+├── compose.mock.yaml
+├── deploy/jetstream/
+├── fluent-bit/
+├── investigator/
+├── scripts/
+├── tests/
+├── results/
+├── screenshots/
+├── .env.example
 ├── README.md
-└── project.md                # This project plan
+└── project.md
 ```
-
-The exact layout can change as implementation begins. Keep the first version simple; do not create empty packages or services just to match this outline.
 
 ## 13. Milestones
 

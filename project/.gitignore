@@ -8,3 +8,28 @@ __pycache__/
 events.sqlite3*
 
 .chroma-venv/
+
+# Local deployment settings and credentials
+.env.*
+!.env.example
+*.env
+!*.env.example
+.envrc
+.ssh/
+.ssh
+.config/openstack/
+.config/cloudmesh/
+clouds.yaml
+secure.yaml
+*openrc*.sh
+id_rsa*
+id_ed25519*
+*.key
+*.pub
+*.ppk
+*.pem
+*.p12
+*.pfx
+known_hosts*
+/results/*inventory*
+/results/jetstream-*.log

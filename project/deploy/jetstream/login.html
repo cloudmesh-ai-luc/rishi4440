@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Sign in · Log Investigator</title>
+  <link rel="stylesheet" href="/chat/assets/login.css">
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="mark" aria-hidden="true">›_</span> Log Investigator</div>
+    <h1>Sign in</h1>
+    <p class="intro">Access the PrestaShop and MySQL log investigator.</p>
+    <!-- status -->
+    <form method="post" action="/chat/login">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" maxlength="64" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+      <button type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <a href="https://<!-- storefront -->/">Visit the storefront</a>
+  </main>
+</body>
+</html>

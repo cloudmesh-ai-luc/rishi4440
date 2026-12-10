@@ -1,0 +1,39 @@
+RAG Log Investigator v0.3.0
+Local live-Ollama scenario test results
+
+The storefront produced both synthetic access events at
+2026-12-03T00:05:27.000000Z. Requests used the running
+FastAPI API, Chroma, and Ollama on the DGX Spark.
+
+PASS  Storefront home page returned HTTP 200.
+PASS  A synthetic missing page returned HTTP 404.
+PASS  Fluent Bit delivered both access logs to FastAPI and SQLite.
+PASS  The normal page question cited the exact marker and status 200.
+PASS  The missing page question cited the exact path and status 404.
+PASS  Targeted MySQL shutdown lookup returned five timestamped excerpts.
+PASS  An unrelated question returned insufficient_evidence and zero excerpts.
+PASS  A blank question returned HTTP 422.
+FAIL  The broad MySQL restart question returned initialization logs and
+      omitted the recent shutdown-to-readiness sequence.
+
+Storefront evidence
+  GET /?probe=scenario_catalog_849aa3b07de2  → 200
+  GET /scenario_missing_849aa3b07de2       → 404
+
+Questions used
+  Find the PrestaShop access log with probe=scenario_catalog_849aa3b07de2. What was the HTTP status?
+  Find the PrestaShop HTTP 404 log for /scenario_missing_849aa3b07de2. What happened?
+  Which MySQL logs say 'Received SHUTDOWN'? Cite their timestamps.
+  What happened when the database restarted?
+  Who won the 1998 FIFA World Cup final?
+
+The existing API test suite passed (2 tests), and the local Compose
+configuration validated. The storefront tests used read-only HTTP
+requests, and the database questions used logs from earlier restarts.
+
+Remaining work
+  Pair shutdown and readiness evidence for the same MySQL restart.
+  Deploy to Jetstream and verify Docker, Ollama over Tailscale, log
+  ingestion, and browser access over SSH using DEPLOY_JETSTREAM.md.
+  Add a GitHub Actions workflow to run tests, validate Compose, and
+  build the project image. Verify it with a branch push or pull request.

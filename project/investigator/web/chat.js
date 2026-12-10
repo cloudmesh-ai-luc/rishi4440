@@ -4,6 +4,16 @@ const send = document.querySelector("#send");
 const messages = document.querySelector("#messages");
 const feedback = document.querySelector("#feedback");
 const connection = document.querySelector("#connection");
+const publicChat = window.location.pathname === "/chat/";
+document.querySelector("#logout-form").hidden = !publicChat;
+
+function checkSession(response) {
+  if (publicChat && response.status === 401) {
+    window.location.replace("login");
+    return false;
+  }
+  return true;
+}
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -41,9 +51,16 @@ function setConnection(online) {
   connection.replaceChildren(element("span"), online ? "API online" : "API unreachable");
 }
 
-fetch("/health", { signal: AbortSignal.timeout(5000) })
-  .then((response) => setConnection(response.ok))
-  .catch(() => setConnection(false));
+function checkHealth() {
+  fetch("health", { signal: AbortSignal.timeout(5000) })
+    .then((response) => { if (checkSession(response)) setConnection(response.ok); })
+    .catch(() => setConnection(false));
+}
+
+checkHealth();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) checkHealth();
+});
 
 for (const example of document.querySelectorAll(".example")) {
   example.addEventListener("click", () => {
@@ -63,12 +80,13 @@ form.addEventListener("submit", async (event) => {
 
   let reply;
   try {
-    const response = await fetch("/question", {
+    const response = await fetch("question", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: text }),
       signal: AbortSignal.timeout(120000),
     });
+    if (!checkSession(response)) return;
     setConnection(true);
     if (!response.ok && response.status !== 503) throw new Error("API error");
     const result = await response.json();

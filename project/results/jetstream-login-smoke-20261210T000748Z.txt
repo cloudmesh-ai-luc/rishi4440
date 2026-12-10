@@ -1,0 +1,7 @@
+Public HTTPS smoke test at 2026-12-10T00:07:48.766488+00:00
+PASS: public HTTPS storefront and canonical URL
+PASS: storefront product image loads over HTTPS
+PASS: anonymous chatbot access and public internal routes blocked
+PASS: authenticated chatbot page, assets, and API health
+PASS: authenticated live answer cites new storefront log at 2026-12-10T00:07:48.000000Z
+PASS: logout revokes the session and rejects reuse of the old cookie

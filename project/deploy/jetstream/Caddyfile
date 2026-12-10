@@ -1,0 +1,104 @@
+{
+	admin off
+	default_sni {$RAG_PUBLIC_HOST}
+}
+
+(tls_and_headers) {
+	tls force_automate {
+		issuer acme {
+			profile shortlived
+			disable_tlsalpn_challenge
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=604800"
+		X-Content-Type-Options nosniff
+	}
+}
+
+http://{$RAG_PUBLIC_HOST} {
+	redir https://{$RAG_PUBLIC_HOST}{uri} 308
+}
+
+{$RAG_PUBLIC_HOST}:8443 {
+	import tls_and_headers
+	redir /chat /chat/ 308
+	handle_path /chat/* {
+		header {
+			Cache-Control "no-store"
+			Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		}
+		@session path /login /logout
+		handle @session {
+			request_body {
+				max_size 4KB
+			}
+			reverse_proxy 127.0.0.1:9480
+		}
+		handle /assets/login.css {
+			root * /srv/rag-chat
+			file_server
+		}
+		handle {
+			@chat_api {
+				method GET HEAD
+				path /health
+			}
+			@question {
+				method POST
+				path /question
+			}
+			@chat_files path / /assets/chat.js /assets/style.css
+			route {
+				forward_auth 127.0.0.1:9480 {
+					uri /verify
+				}
+				handle @chat_api {
+					reverse_proxy {$RAG_ORIGIN_IP}:8800 {
+						header_up -Authorization
+						header_up -Cookie
+					}
+				}
+				handle @question {
+					request_body {
+						max_size 16KB
+					}
+					reverse_proxy {$RAG_ORIGIN_IP}:8800 {
+						header_up -Authorization
+						header_up -Cookie
+					}
+				}
+				handle @chat_files {
+					root * /srv/rag-chat
+					file_server
+				}
+				handle {
+					respond 404
+				}
+			}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+{$RAG_PUBLIC_HOST} {
+	import tls_and_headers
+	redir /chat https://{$RAG_PUBLIC_HOST}:8443/chat/ 308
+	redir /chat/ https://{$RAG_PUBLIC_HOST}:8443/chat/ 308
+	handle /chat/* {
+		respond 404
+	}
+	@private path_regexp (?i)^/(?:admin[^/]*|api|webservice|install[^/]*|internal|app|config|var|vendor)(?:/|$)
+	handle @private {
+		respond 404
+	}
+	handle {
+		reverse_proxy {$RAG_ORIGIN_IP}:8080 {
+			header_up Host {$RAG_PUBLIC_HOST}
+			header_up -Authorization
+		}
+	}
+}

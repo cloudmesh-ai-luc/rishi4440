@@ -1,0 +1,9 @@
+SERVICE        STATUS                   PORTS
+chroma         Up 9 minutes (healthy)   8000/tcp
+fluent-bit     Up 9 minutes             2020/tcp
+investigator   Up 3 minutes (healthy)   127.0.0.1:8800->8000/tcp
+mysql          Up 3 minutes (healthy)   3306/tcp, 33060/tcp
+prestashop     Up 9 minutes (healthy)   127.0.0.1:8080->80/tcp
+1
+Storefront HTTP 200
+{"status":"ok"}

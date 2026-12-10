@@ -1,0 +1,49 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="#f1f5f9", pad=.4, nodesep=.4, ranksep=.65, splines=polyline,
+    fontname="DejaVu Sans", fontsize=23, fontcolor="#0f172a", label="RAG Log Investigator  |  Live application architecture", labelloc=t];
+  node [shape=box, style="rounded,filled", color="#94a3b8", fillcolor=white,
+    fontname="DejaVu Sans", fontcolor="#0f172a", margin=".21,.13"];
+  edge [color="#475569", fontname="DejaVu Sans", fontsize=10, fontcolor="#334155", arrowsize=.72];
+
+  visitor [label="Store visitor", fillcolor="#dbeafe"];
+  investigator [label="Investigator in browser", fillcolor="#dbeafe"];
+
+  subgraph cluster_proxy {
+    label="Public proxy VM";
+    fontname="DejaVu Sans"; color="#93c5fd"; style="rounded,filled"; fillcolor="#dbeafe";
+    storefront [label="Caddy storefront route\nHTTPS :443"];
+    chat [label="Caddy chatbot route\nHTTPS :8443"];
+    auth [label="Sign in / sign out\nSession validation and revocation"];
+    {rank=same; storefront; chat; auth;}
+    chat -> auth [label=" validate session "];
+  }
+
+  subgraph cluster_app {
+    label="Private app VM · Docker Compose";
+    fontname="DejaVu Sans"; color="#86efac"; style="rounded,filled"; fillcolor="#dcfce7";
+    shop [label="PrestaShop\nstorefront and shop networks"];
+    db [label="MySQL\nshop network", shape=cylinder];
+    fluent [label="Fluent Bit\nlogs network"];
+    api [label="FastAPI investigator\nlogs and inference networks"];
+    chroma [label="Chroma\nlogs network", shape=cylinder];
+    sqlite [label="SQLite\nredacted events volume", shape=cylinder];
+    {rank=same; shop; db;}
+    {rank=same; fluent; api;}
+    {rank=same; chroma; sqlite;}
+    shop -> db [label=" shop data "];
+    shop -> fluent [label=" access and app logs "];
+    db -> fluent [label=" database logs "];
+    fluent -> api [label=" log ingestion "];
+    api -> sqlite [label=" persist redacted events "];
+    api -> chroma [label=" index / retrieve evidence "];
+  }
+
+  spark [label="DGX Spark · Ollama\nEmbeddings and answer generation", fillcolor="#ccfbf1"];
+  {rank=same; visitor; investigator;}
+  {rank=same; chroma; sqlite; spark;}
+  visitor -> storefront [label=" browse "];
+  investigator -> chat [label=" ask and view citations "];
+  storefront -> shop [label=" Tailscale · private :8080 ", color="#0f766e", penwidth=2];
+  chat -> api [label=" Tailscale · private :8800 ", color="#0f766e", penwidth=2];
+  api -> spark [label=" Tailscale · chat + embeddings ", color="#0f766e", penwidth=2];
+}
