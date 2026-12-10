@@ -44,6 +44,7 @@ Last updated: December 7, 2026
 - Submitted benchmark results and LLM-assisted PR analyses.
 
 ### Smoke Test Results
+[Smoke Tests ]([project/README.md#start-locally](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/rishi4440/smoke))
 
 | Test Suite | Passed | Failed | Skipped | Runtime |
 |---|---:|---:|---:|---:|
