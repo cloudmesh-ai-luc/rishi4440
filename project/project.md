@@ -24,7 +24,7 @@ A separate Jetstream2 VM runs Caddy. The storefront uses public HTTPS on port 44
 
 [Storefront](screenshots/cloud/log_investigator_live_2.png) · [Sign-in](screenshots/cloud/log_investigator_live_1.png) · [Invalid sign-in](screenshots/cloud/log_investigator_live_3.png) · [Investigator](screenshots/cloud/log_investigator_live_4.png) · [Log evidence](screenshots/cloud/log_investigator_live_5.png) · [Database investigation](screenshots/cloud/log_investigator_live_6.png)
 
-[Setup and deployment](README.md#deploy-on-jetstream2) · [Deployment diagram](jetstream-live-deployment.svg) · [Application architecture](jetstream-live-architecture.svg)
+[Setup and deployment](README.md#deploy-on-jetstream2) · [Deployment diagram](jetstream-live-deployment.png) · [Application architecture](jetstream-live-architecture.png)
 
 The remaining sections retain the original project goals and broader evaluation plan.
 

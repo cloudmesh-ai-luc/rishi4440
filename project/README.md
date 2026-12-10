@@ -76,9 +76,7 @@ The API returns an answer with numbered excerpts, service names, and timestamps.
 
 Run the Docker Compose stack on one Ubuntu VM. Keep Ollama on the DGX Spark and reach it from Jetstream over Tailscale. Use SSH to reach the VM and forward the storefront and chat ports to your PC.
 
-[Live two-VM deployment diagram](jetstream-live-deployment.svg) · [Live application architecture diagram](jetstream-live-architecture.svg)
-
-[Deployment PNG](jetstream-live-deployment.png) · [Architecture PNG](jetstream-live-architecture.png)
+[Live two-VM deployment diagram](jetstream-live-deployment.png) · [Live application architecture diagram](jetstream-live-architecture.png)
 
 ### 1. Create the VM or use an existing one
 
