@@ -34,7 +34,7 @@ Note:
 ## Cloudmesh-AI Contributions
 
 Last updated: December 7, 2026
-![Pull Request Screenshot](https://github.com)
+![Pull Request Screenshot](https://github.com/cloudmesh-ai-luc/rishi4440/blob/main/assignments/PullRequest/dev4_PR_API2_CLI.png)
 ### Contribution Summary
 
 - Submitted 14 pull requests to cloudmesh-ai-vm.
