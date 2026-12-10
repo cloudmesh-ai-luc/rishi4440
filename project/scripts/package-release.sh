@@ -21,7 +21,7 @@ fi
 files=(
     .dockerignore .env.example .gitignore
     Dockerfile compose.yaml compose.mock.yaml requirements.txt requirements-test.txt
-    README.md jetstream-live-{architecture,deployment}.{dot,svg,png}
+    README.md jetstream-live-{architecture,deployment}.{svg,png}
     results/{jetstream-verification.md,scenario-tests-v0.3.0.txt,jetstream-mock-smoke-20261209T231246Z.txt,jetstream-mock-smoke-20261209T231341Z.txt,jetstream-live-smoke-20261209T232117Z.txt,jetstream-readonly-checks.txt,jetstream-public-smoke-20261210T000102Z.txt,jetstream-public-smoke-images-20261210T000459Z.txt,jetstream-login-smoke-20261210T000748Z.txt}
     deploy/jetstream/{Caddyfile,auth.py,login.html,login.css,proxy.env.example,rag-caddy.conf,rag-chat-auth.service}
     fluent-bit/fluent-bit.conf investigator/{__init__,api}.py investigator/web/{index.html,chat.js,style.css}
