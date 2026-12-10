@@ -1,5 +1,27 @@
 # Rushikesh Shirsat
 
+## RAG Log Investigator — December 9, 2026
+
+### What was built
+
+- **Local.** Docker Compose starts PrestaShop, MySQL, Fluent Bit, FastAPI, and Chroma. The investigator stores redacted logs in SQLite and retrieves timestamped evidence through Chroma. Mock mode runs without a DGX Spark. [Local setup](project/README.md#start-locally)
+- **Cloud.** A dedicated Jetstream2 proxy serves the public HTTPS storefront and sign-in-protected chatbot. The proxy reaches the app VM over Tailscale, and the app connects privately to Ollama on the DGX Spark. [Deployment guide](project/README.md#deploy-on-jetstream2)
+- **Repeatable setup.** Deployment scripts cover VM provisioning, host setup, and application startup. Each deployment supplies its own Ollama URL and model names through a private `.env`. [Configuration template](project/.env.example)
+
+### Application smoke tests
+
+| Environment | Result | What was verified |
+| --- | --- | --- |
+| Local Docker, mock Ollama | Passed | A fresh release started, ingested a storefront log, reported the MySQL restart timeline, and recovered buffered logs after a simulated inference outage. |
+| Jetstream, initial mock run and retry | Blocked, then passed | The first run stopped before startup because Docker was unavailable. The retry verified ingestion, restart evidence, and mock outage recovery. |
+| Jetstream, live DGX Spark | Passed | The app reached both Ollama models over Tailscale, cited a new storefront event, and matched MySQL shutdown and readiness from the same restart. |
+| Public HTTPS and product images | Passed in two runs | The storefront and images loaded over HTTPS, protected routes rejected anonymous requests, and an authenticated question returned log evidence. |
+| Public sign-in and sign-out | Passed | Invalid credentials were rejected, a valid session retrieved live evidence, and sign-out revoked the session. |
+
+Five of six Jetstream smoke runs passed. The three API tests also passed locally. [Full test evidence](project/results/jetstream-verification.md)
+
+[Project report](project/project.md) · [Deployment diagram](project/jetstream-live-deployment.png) · [Architecture diagram](project/jetstream-live-architecture.png)
+
  Git-ID -> RISHI4440
 
 *  Accounts: [Rushi's Piazza Accounts](https://piazza.com/class/mt5rkdsycb31c3/post/32)
